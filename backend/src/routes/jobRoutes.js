@@ -1,0 +1,2 @@
+import express from "express"; import {runScheduledJobs} from "../services/reminderScheduler.js";
+const router=express.Router();router.post("/run",async(req,res)=>{if(!process.env.CRON_SECRET||req.headers["x-cron-secret"]!==process.env.CRON_SECRET)return res.status(401).json({message:"Unauthorized"});await runScheduledJobs();res.json({ok:true,ranAt:new Date().toISOString()});});export default router;
